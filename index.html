@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>认知卡牌游戏 - 可玩版本</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero__content">
+        <span class="eyebrow">3-6岁儿童执行功能训练卡牌</span>
+        <h1>认知卡牌游戏</h1>
+        <p class="hero__desc">
+          基于执行功能理论设计，围绕抑制控制、工作记忆与认知灵活性，提供可切换难度的互动式游戏。
+        </p>
+        <div class="hero__meta">
+          <span>适合年龄：3-6岁</span>
+          <span>人数：2-4人</span>
+          <span>单局时长：5-10分钟</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="content">
+      <section class="panel">
+        <div class="panel__header">
+          <h2>游戏大厅</h2>
+          <p>选择游戏模式，点击"开始游戏"即可体验完整的互动游戏。</p>
+        </div>
+
+        <div class="game-grid">
+          <article class="game-card">
+            <div class="game-card__head">
+              <span class="tag">游戏 1</span>
+              <h3>抑制控制 + 认知灵活性</h3>
+            </div>
+            <p class="game-card__intro">通过颜色卡牌反应与规则切换训练儿童控制能力和转变能力。</p>
+            <div class="difficulty-list">
+              <button class="enter-btn" data-mode="game1-easy">开始 难度1：颜色反应</button>
+              <button class="enter-btn" data-mode="game1-hard">开始 难度2：规则切换</button>
+            </div>
+          </article>
+
+          <article class="game-card">
+            <div class="game-card__head">
+              <span class="tag tag--purple">游戏 2</span>
+              <h3>工作记忆</h3>
+            </div>
+            <p class="game-card__intro">通过记忆位置、寻找目标与换位操作提升儿童的记忆加工能力。</p>
+            <div class="difficulty-list">
+              <button class="enter-btn" data-mode="game2-easy">开始 难度1：记忆配对</button>
+              <button class="enter-btn" data-mode="game2-hard">开始 难度2：动态换位</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 游戏1：颜色反应游戏区 -->
+      <section class="panel game-panel" id="game1-panel" style="display: none;">
+        <div class="panel__header">
+          <div class="game-header">
+            <h2 id="game1-title">颜色反应游戏</h2>
+            <div class="score-board">
+              <span class="score">得分: <strong id="game1-score">0</strong></span>
+              <span class="round">回合: <strong id="game1-round">0</strong>/20</span>
+            </div>
+          </div>
+          <p id="game1-rule-text">规则：绿色卡牌→拍手，红色卡牌→不动</p>
+        </div>
+
+        <div class="color-game-area">
+          <div class="card-display" id="card-display">
+            <div class="color-card" id="current-card">
+              <span class="card-text">准备开始</span>
+            </div>
+          </div>
+
+          <div class="game-controls">
+            <button class="action-btn clap-btn" id="clap-btn" disabled>
+              <span class="btn-icon">👏</span>
+              <span class="btn-text">拍手</span>
+            </button>
+            <button class="action-btn freeze-btn" id="freeze-btn" disabled>
+              <span class="btn-icon">🤚</span>
+              <span class="btn-text">不动</span>
+            </button>
+          </div>
+
+          <div class="feedback-area" id="game1-feedback"></div>
+
+          <div class="game-actions">
+            <button class="start-game-btn" id="game1-start">开始游戏</button>
+            <button class="reset-btn" id="game1-reset" style="display: none;">重新开始</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 游戏2：记忆配对游戏区 -->
+      <section class="panel game-panel" id="game2-panel" style="display: none;">
+        <div class="panel__header">
+          <div class="game-header">
+            <h2 id="game2-title">记忆配对游戏</h2>
+            <div class="score-board">
+              <span class="score">得分: <strong id="game2-score">0</strong></span>
+              <span class="round">回合: <strong id="game2-round">0</strong>/5</span>
+            </div>
+          </div>
+          <p id="game2-rule-text">规则：记住卡牌位置，然后找出目标卡牌</p>
+        </div>
+
+        <div class="memory-game-area">
+          <div class="phase-indicator" id="phase-indicator">
+            <span class="phase">点击"开始记忆"开始游戏</span>
+          </div>
+
+          <div class="memory-cards-container" id="memory-cards">
+            <!-- 卡牌会通过JS动态生成 -->
+          </div>
+
+          <div class="target-display" id="target-display" style="display: none;">
+            <p>请找出：<strong id="target-card-name">?</strong></p>
+          </div>
+
+          <div class="feedback-area" id="game2-feedback"></div>
+
+          <div class="game-actions">
+            <button class="start-game-btn" id="game2-start">开始记忆</button>
+            <button class="reset-btn" id="game2-reset" style="display: none;">重新开始</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
